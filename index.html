@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pré-qualification Partenariat — RT Réparation Téléphonie × E.Leclerc Portugal</title>
+<style>
+  :root {
+    --orange: #F28C00;
+    --orange-light: #FEF3E2;
+    --orange-dark: #C47200;
+    --blue: #5BB7D4;
+    --blue-light: #EAF5FB;
+    --dkblue: #1A3A5C;
+    --green: #16A34A;
+    --green-light: #F0FBF4;
+    --gray: #6B7280;
+    --gray-light: #F7F8FA;
+    --border: #E5E7EB;
+    --text: #111827;
+    --text-secondary: #6B7280;
+    --white: #FFFFFF;
+    --red: #DC2626;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #F3F4F6;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    line-height: 1.6;
+  }
+
+  .page-wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .form-header {
+    background: var(--dkblue);
+    border-radius: 16px 16px 0 0;
+    padding: 2rem 2.5rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(242,140,0,0.12);
+  }
+  .form-header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -30px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(91,183,212,0.10);
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(242,140,0,0.2);
+    color: #FAC775;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .header-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  .form-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .form-header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    position: relative;
+    z-index: 1;
+  }
+  .header-meta {
+    display: flex;
+    gap: 20px;
+    margin-top: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-meta span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .header-meta span::before {
+    content: '○';
+    font-size: 10px;
+    color: var(--orange);
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    background: var(--white);
+    padding: 12px 2.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--orange);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 12px;
+    color: var(--gray);
+    white-space: nowrap;
+    min-width: 44px;
+    text-align: right;
+  }
+
+  /* ── FORM BODY ── */
+  .form-body {
+    background: var(--white);
+    padding: 0 2.5rem;
+    border-radius: 0 0 16px 16px;
+    border: 1px solid var(--border);
+    border-top: none;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-of-type { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .section-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--orange-light);
+    color: var(--orange-dark);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dkblue);
+  }
+
+  /* ── FIELDS ── */
+  .field { margin-bottom: 1.1rem; }
+  .field:last-child { margin-bottom: 0; }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+
+  label.field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .required { color: var(--red); margin-left: 2px; }
+  .field-hint { font-size: 12px; color: var(--gray); margin-top: 4px; }
+
+  input[type=text],
+  input[type=email],
+  input[type=tel],
+  select,
+  textarea {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(242,140,0,0.12);
+  }
+  input.error, select.error, textarea.error {
+    border-color: var(--red);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+  textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+  /* ── RADIO / CHECKBOX ── */
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choices.horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .choice-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    background: var(--white);
+    user-select: none;
+  }
+  .choice-item:hover { border-color: #D1D5DB; background: var(--gray-light); }
+  .choice-item.selected {
+    border-color: var(--orange);
+    background: var(--orange-light);
+  }
+  .choice-item.selected-blue {
+    border-color: var(--blue);
+    background: var(--blue-light);
+  }
+  .choice-item.selected-green {
+    border-color: var(--green);
+    background: var(--green-light);
+  }
+  .choice-input {
+    margin-top: 2px;
+    accent-color: var(--orange);
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+  .choice-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .choice-main { font-size: 13.5px; color: var(--text); font-weight: 500; }
+  .choice-sub { font-size: 12px; color: var(--gray); }
+
+  /* ── ÉTOILES ── */
+  .stars-wrap { display: flex; gap: 6px; margin-top: 6px; }
+  .star {
+    font-size: 32px;
+    cursor: pointer;
+    color: var(--border);
+    transition: color 0.1s, transform 0.1s;
+    line-height: 1;
+  }
+  .star:hover { transform: scale(1.12); }
+  .star.lit { color: var(--orange); }
+  .star-caption {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--gray);
+    min-height: 20px;
+    font-style: italic;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .info-box {
+    background: var(--blue-light);
+    border: 1px solid rgba(91,183,212,0.4);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--dkblue);
+    margin-bottom: 1.1rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .info-box::before {
+    content: 'ℹ';
+    font-size: 15px;
+    color: var(--blue);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── SUBMIT SECTION ── */
+  .submit-section {
+    padding: 1.75rem 0 2rem;
+  }
+  .submit-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 26px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    font-family: inherit;
+  }
+  .btn-primary:hover { background: var(--orange-dark); }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    color: var(--gray);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 11px 20px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    font-family: inherit;
+  }
+  .btn-secondary:hover { background: var(--gray-light); border-color: #D1D5DB; }
+
+  .btn-icon { font-size: 16px; }
+
+  .submit-note {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  .submit-note a { color: var(--orange); text-decoration: none; }
+  .submit-note a:hover { text-decoration: underline; }
+
+  /* ── SUCCESS ── */
+  .success-banner {
+    display: none;
+    background: var(--green-light);
+    border: 1.5px solid #86EFAC;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 16px;
+  }
+  .success-banner h3 { font-size: 15px; color: var(--green); margin-bottom: 4px; }
+  .success-banner p { font-size: 13px; color: #166534; line-height: 1.5; }
+
+  /* ── ERROR MESSAGE ── */
+  .error-msg {
+    display: none;
+    font-size: 12px;
+    color: var(--red);
+    margin-top: 4px;
+  }
+
+  /* ── FOOTER ── */
+  .form-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 12px;
+    color: var(--gray);
+  }
+  .form-footer a { color: var(--orange); text-decoration: none; }
+
+  /* ── CONDITIONAL ── */
+  .conditional { display: none; }
+  .conditional.visible { display: block; }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <div class="form-header">
+    <div class="header-badge">RT Réparation Téléphonie — Ethalie</div>
+    <h1>Pré-qualification partenariat<br>E.Leclerc Portugal</h1>
+    <p>Ce formulaire nous permet de comprendre votre magasin et de vous proposer l'offre la plus adaptée à votre situation.</p>
+    <div class="header-meta">
+      <span>8 à 10 minutes</span>
+      <span>Confidentiel</span>
+      <span>4 sections</span>
+    </div>
+  </div>
+
+  <!-- PROGRESSION -->
+  <div class="progress-wrap">
+    <div class="progress-bar">
+      <div class="progress-fill" id="prog"></div>
+    </div>
+    <div class="progress-label" id="prog-label">0 %</div>
+  </div>
+
+  <!-- CORPS DU FORMULAIRE -->
+  <div class="form-body">
+
+    <form id="qform" novalidate>
+
+      <!-- ═══════════════════════════════════════
+           SECTION 1 — IDENTIFICATION
+      ═══════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">1</div>
+          <div class="section-title">Identification du magasin</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="f_nom">Nom du magasin <span class="required">*</span></label>
+            <input type="text" id="f_nom" placeholder="E.Leclerc Lisbonne Nord" autocomplete="organization">
+            <div class="error-msg" id="err_nom">Ce champ est obligatoire.</div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="f_ville">Ville <span class="required">*</span></label>
+            <input type="text" id="f_ville" placeholder="Lisboa">
+            <div class="error-msg" id="err_ville">Ce champ est obligatoire.</div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="f_contact">Nom du responsable <span class="required">*</span></label>
+            <input type="text" id="f_contact" placeholder="Prénom Nom" autocomplete="name">
+            <div class="error-msg" id="err_contact">Ce champ est obligatoire.</div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="f_fonction">Fonction</label>
+            <input type="text" id="f_fonction" placeholder="Directeur · Responsable téléphonie…">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="f_email">Email <span class="required">*</span></label>
+            <input type="email" id="f_email" placeholder="nom@eleclerc-portugal.pt" autocomplete="email">
+            <div class="error-msg" id="err_email">Email invalide ou manquant.</div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="f_tel">Téléphone</label>
+            <input type="tel" id="f_tel" placeholder="+351 …" autocomplete="tel">
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           SECTION 2 — TÉLÉPHONIE ACTUELLE
+      ═══════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">2</div>
+          <div class="section-title">Situation téléphonie actuelle</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Avez-vous un rayon téléphonie dédié dans le magasin ?</label>
+          <div class="choices" id="rg_rayon">
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="rayon" value="Oui, rayon dédié">
+              <div class="choice-text">
+                <span class="choice-main">Oui, rayon dédié</span>
+              </div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="rayon" value="Partiellement — espace multimédia partagé">
+              <div class="choice-text">
+                <span class="choice-main">Partiellement — espace multimédia partagé</span>
+              </div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="rayon" value="Non, pas de rayon spécifique téléphonie">
+              <div class="choice-text">
+                <span class="choice-main">Non, pas de rayon spécifique téléphonie</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-row" style="margin-top:1.1rem">
+          <div class="field">
+            <label class="field-label" for="f_surface">Superficie approximative du rayon téléphonie</label>
+            <select id="f_surface">
+              <option value="">— Choisir —</option>
+              <option>Moins de 10 m²</option>
+              <option>10 à 20 m²</option>
+              <option>20 à 40 m²</option>
+              <option>Plus de 40 m²</option>
+              <option>Je ne sais pas</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="f_collab">Collaborateurs sur ce rayon</label>
+            <select id="f_collab">
+              <option value="">— Choisir —</option>
+              <option>1 collaborateur</option>
+              <option>2 à 3 collaborateurs</option>
+              <option>4 collaborateurs et plus</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:1.1rem">
+          <label class="field-label">Opérateurs télécom présents dans votre galerie marchande</label>
+          <div class="choices horizontal" id="cg_op">
+            <label class="choice-item"><input class="choice-input" type="checkbox" name="op" value="NOS"><div class="choice-text"><span class="choice-main">NOS</span></div></label>
+            <label class="choice-item"><input class="choice-input" type="checkbox" name="op" value="MEO"><div class="choice-text"><span class="choice-main">MEO</span></div></label>
+            <label class="choice-item"><input class="choice-input" type="checkbox" name="op" value="Vodafone"><div class="choice-text"><span class="choice-main">Vodafone</span></div></label>
+            <label class="choice-item"><input class="choice-input" type="checkbox" name="op" value="Aucun opérateur"><div class="choice-text"><span class="choice-main">Aucun opérateur</span></div></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           SECTION 3 — FAISABILITÉ
+      ═══════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">3</div>
+          <div class="section-title">Faisabilité du concept</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Pouvez-vous dédier un espace de 5 à 6 m² dans votre rayon téléphonie ?</label>
+          <div class="choices" id="rg_espace">
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="espace" value="Oui, c'est faisable">
+              <div class="choice-text"><span class="choice-main">Oui, c'est faisable</span></div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="espace" value="À étudier — je dois vérifier">
+              <div class="choice-text"><span class="choice-main">À étudier — je dois vérifier</span></div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="espace" value="Non, espace insuffisant">
+              <div class="choice-text"><span class="choice-main">Non, espace insuffisant</span></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:1.1rem">
+          <label class="field-label">Des collaborateurs disponibles pour une formation de 5 jours ?</label>
+          <div class="choices" id="rg_formation">
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="formation" value="Oui, sur les équipes actuelles">
+              <div class="choice-text"><span class="choice-main">Oui, sur les équipes actuelles</span></div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="formation" value="À organiser — planification nécessaire">
+              <div class="choice-text"><span class="choice-main">À organiser — planification nécessaire</span></div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="formation" value="Non, effectifs insuffisants">
+              <div class="choice-text"><span class="choice-main">Non, effectifs insuffisants</span></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:1.1rem">
+          <label class="field-label">Calendrier idéal de démarrage</label>
+          <div class="choices" id="rg_calendrier">
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="calendrier" value="Juin–Août 2025 (ouverture septembre)">
+              <div class="choice-text">
+                <span class="choice-main">Juin – Août 2025</span>
+                <span class="choice-sub">Formation + ouverture septembre</span>
+              </div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="calendrier" value="Septembre 2025">
+              <div class="choice-text"><span class="choice-main">Septembre 2025</span></div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="calendrier" value="T4 2025 (octobre–décembre)">
+              <div class="choice-text"><span class="choice-main">T4 2025 (octobre – décembre)</span></div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="calendrier" value="2026 ou à définir">
+              <div class="choice-text"><span class="choice-main">2026 ou à définir</span></div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           SECTION 4 — INTÉRÊT & OFFRE
+      ═══════════════════════════════════════ -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">4</div>
+          <div class="section-title">Niveau d'intérêt et offre préférée</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Quelle offre correspond le mieux à votre situation ? <span class="required">*</span></label>
+          <div class="choices" id="rg_offre">
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="offre" value="Concept complet RT (990€/mois groupé)">
+              <div class="choice-text">
+                <span class="choice-main">Concept complet RT — réparation + rachat + reconditionné</span>
+                <span class="choice-sub">990 € HT/mois · offre groupée ≥ 3 magasins</span>
+              </div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="offre" value="Rachat & Revente — offre d'entrée (390€/mois)">
+              <div class="choice-text">
+                <span class="choice-main">Rachat &amp; Revente — offre d'entrée simplifiée</span>
+                <span class="choice-sub">390 € HT/mois · aucun technicien requis</span>
+              </div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="offre" value="Les deux à évaluer selon faisabilité">
+              <div class="choice-text">
+                <span class="choice-main">Les deux à évaluer selon faisabilité</span>
+              </div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="offre" value="Souhaite un RDV avant de se positionner">
+              <div class="choice-text">
+                <span class="choice-main">Je souhaite un rendez-vous avant de me positionner</span>
+              </div>
+            </label>
+          </div>
+          <div class="error-msg" id="err_offre">Veuillez sélectionner une option.</div>
+        </div>
+
+        <div class="field" style="margin-top:1.25rem">
+          <label class="field-label">Votre niveau d'intérêt pour ce partenariat <span class="required">*</span></label>
+          <div class="stars-wrap" id="stars" role="group" aria-label="Niveau d'intérêt de 1 à 5">
+            <span class="star" data-v="1" role="button" aria-label="1 étoile — Exploration initiale" tabindex="0">★</span>
+            <span class="star" data-v="2" role="button" aria-label="2 étoiles — Intéressé mais hésitant" tabindex="0">★</span>
+            <span class="star" data-v="3" role="button" aria-label="3 étoiles — Intéressé, à approfondir" tabindex="0">★</span>
+            <span class="star" data-v="4" role="button" aria-label="4 étoiles — Très intéressé, prêt à avancer" tabindex="0">★</span>
+            <span class="star" data-v="5" role="button" aria-label="5 étoiles — Prêt à signer" tabindex="0">★</span>
+          </div>
+          <div class="star-caption" id="star-caption">Cliquez pour évaluer votre intérêt</div>
+          <input type="hidden" id="f_score" value="">
+          <div class="error-msg" id="err_score">Veuillez indiquer votre niveau d'intérêt.</div>
+        </div>
+
+        <div class="field" style="margin-top:1.1rem">
+          <label class="field-label" for="f_freins">Freins ou questions principales <span style="font-weight:400;color:var(--gray)">(champ libre)</span></label>
+          <textarea id="f_freins" placeholder="Ex. : manque d'espace, disponibilité équipes, budget corner, délais de lancement, questions techniques…" rows="3"></textarea>
+          <div class="field-hint">Ces éléments nous permettront de mieux préparer votre rendez-vous de suivi.</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Souhaitez-vous être recontacté pour un rendez-vous ?</label>
+          <div class="choices" id="rg_rdv">
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="rdv" value="Oui — souhaite un rendez-vous" id="rdv_oui">
+              <div class="choice-text"><span class="choice-main">Oui — je souhaite un rendez-vous</span></div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="rdv" value="Préférence pour un échange email d'abord">
+              <div class="choice-text"><span class="choice-main">Préférence pour un échange email d'abord</span></div>
+            </label>
+            <label class="choice-item">
+              <input class="choice-input" type="radio" name="rdv" value="Pas pour l'instant">
+              <div class="choice-text"><span class="choice-main">Pas pour l'instant</span></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="field conditional" id="field_creneaux">
+          <label class="field-label" for="f_creneaux">Créneaux préférés pour le rendez-vous</label>
+          <input type="text" id="f_creneaux" placeholder="Ex. : mardi matin, jeudi après-midi, semaine du 15…">
+          <div class="field-hint">
+            Ou réservez directement un créneau :
+            <a href="https://calendly.com/julien-ethalie" target="_blank" rel="noopener">calendly.com/julien-ethalie</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           SOUMISSION
+      ═══════════════════════════════════════ -->
+      <div class="submit-section">
+        <div class="info-box">
+          En cliquant sur "Envoyer", votre client email s'ouvrira avec une fiche complète pré-rédigée à destination de <strong>julien@ethalie.fr</strong>. Vérifiez et envoyez.
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn-primary">
+            <span class="btn-icon">✉</span> Envoyer le formulaire
+          </button>
+          <button type="button" class="btn-secondary" id="btn-export" onclick="exportToClipboard()">
+            <span class="btn-icon">⎘</span> Copier le récapitulatif
+          </button>
+        </div>
+
+        <p class="submit-note">
+          Contact : <a href="mailto:julien@ethalie.fr">julien@ethalie.fr</a> · 
+          <a href="tel:+33615167845">+33 6 15 16 78 45</a> · 
+          <a href="https://calendly.com/julien-ethalie" target="_blank" rel="noopener">Prendre rendez-vous</a>
+        </p>
+
+        <div class="success-banner" id="success">
+          <h3>✓ Formulaire envoyé avec succès</h3>
+          <p>Merci pour ces informations. Julien SALOMÉ vous recontactera dans les 48 heures.<br>
+          Une copie du récapitulatif a été placée dans votre presse-papier pour vos échanges internes.</p>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="form-footer">
+    RT Réparation Téléphonie — Ethalie &nbsp;·&nbsp;
+    <a href="mailto:julien@ethalie.fr">julien@ethalie.fr</a> &nbsp;·&nbsp;
+    <a href="https://reparation-telephonie.fr" target="_blank" rel="noopener">reparation-téléphonie.fr</a>
+  </div>
+
+</div>
+
+<script>
+// ── DONNÉES & HELPERS ──────────────────────────────
+const scoreLabels = {
+  1: "1 / 5 — Exploration initiale",
+  2: "2 / 5 — Intéressé mais hésitant",
+  3: "3 / 5 — Intéressé, à approfondir",
+  4: "4 / 5 — Très intéressé, prêt à avancer",
+  5: "5 / 5 — Prêt à signer"
+};
+
+let currentScore = 0;
+
+const get = id => (document.getElementById(id)?.value || '').trim();
+const radio = name => document.querySelector(`input[name=${name}]:checked`)?.value || '—';
+const checks = name => [...document.querySelectorAll(`input[name=${name}]:checked`)].map(i => i.value).join(', ') || '—';
+
+// ── ÉTOILES ────────────────────────────────────────
+document.querySelectorAll('.star').forEach(star => {
+  const activate = () => {
+    currentScore = +star.dataset.v;
+    document.getElementById('f_score').value = currentScore;
+    document.getElementById('star-caption').textContent = scoreLabels[currentScore];
+    document.querySelectorAll('.star').forEach(s => {
+      s.classList.toggle('lit', +s.dataset.v <= currentScore);
+    });
+    updateProgress();
+  };
+  star.addEventListener('click', activate);
+  star.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') activate(); });
+});
+
+// ── CHOIX (radio / checkbox) ───────────────────────
+document.querySelectorAll('.choices').forEach(group => {
+  const isCheckbox = group.querySelector('input[type=checkbox]');
+  group.querySelectorAll('.choice-item').forEach(item => {
+    item.addEventListener('click', () => {
+      if (isCheckbox) {
+        setTimeout(() => {
+          group.querySelectorAll('.choice-item').forEach(i => {
+            i.classList.toggle('selected', i.querySelector('input').checked);
+          });
+          updateProgress();
+        }, 0);
+      } else {
+        group.querySelectorAll('.choice-item').forEach(i => i.classList.remove('selected'));
+        item.classList.add('selected');
+        updateProgress();
+
+        if(group.id === 'rg_rdv') {
+          const val = item.querySelector('input').value;
+          const fc = document.getElementById('field_creneaux');
+          fc.classList.toggle('visible', val.startsWith('Oui'));
+        }
+      }
+    });
+  });
+});
+
+// ── PROGRESS ───────────────────────────────────────
+function updateProgress() {
+  const scored = [
+    get('f_nom'),
+    get('f_ville'),
+    get('f_contact'),
+    get('f_email'),
+    radio('rayon') !== '—',
+    radio('espace') !== '—',
+    radio('offre') !== '—',
+    currentScore > 0,
+  ];
+  const filled = scored.filter(Boolean).length;
+  const pct = Math.round((filled / scored.length) * 100);
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = pct + ' %';
+}
+
+['f_nom','f_ville','f_contact','f_email'].forEach(id => {
+  document.getElementById(id)?.addEventListener('input', updateProgress);
+});
+
+// ── VALIDATION ─────────────────────────────────────
+function showError(id, msg) {
+  const el = document.getElementById(id);
+  el.style.display = 'block';
+  el.textContent = msg;
+}
+function hideError(id) {
+  const el = document.getElementById(id);
+  if(el) el.style.display = 'none';
+}
+function markField(id, invalid) {
+  const el = document.getElementById(id);
+  if(el) el.classList.toggle('error', invalid);
+}
+
+function validate() {
+  let ok = true;
+
+  ['err_nom','err_ville','err_contact','err_email','err_offre','err_score'].forEach(hideError);
+  ['f_nom','f_ville','f_contact','f_email'].forEach(id => markField(id, false));
+
+  if(!get('f_nom'))     { showError('err_nom','Ce champ est obligatoire.'); markField('f_nom',true); ok=false; }
+  if(!get('f_ville'))   { showError('err_ville','Ce champ est obligatoire.'); markField('f_ville',true); ok=false; }
+  if(!get('f_contact')) { showError('err_contact','Ce champ est obligatoire.'); markField('f_contact',true); ok=false; }
+
+  const email = get('f_email');
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showError('err_email','Email invalide ou manquant.'); markField('f_email',true); ok=false;
+  }
+  if(radio('offre') === '—') { showError('err_offre','Veuillez sélectionner une option.'); ok=false; }
+  if(!currentScore)           { showError('err_score','Veuillez indiquer votre niveau d\'intérêt.'); ok=false; }
+
+  return ok;
+}
+
+// ── RÉCAPITULATIF ──────────────────────────────────
+function buildSummary() {
+  const ligne = (label, val) => `  ${(label+' :').padEnd(22)} ${val}`;
+  return [
+    '╔══════════════════════════════════════════════════════╗',
+    '  PRÉ-QUALIFICATION PARTENARIAT',
+    '  RT Réparation Téléphonie × E.Leclerc Portugal',
+    `  Envoyé le ${new Date().toLocaleDateString('fr-FR', {day:'2-digit',month:'long',year:'numeric'})}`,
+    '╚══════════════════════════════════════════════════════╝',
+    '',
+    '── MAGASIN ──────────────────────────────────────────',
+    ligne('Magasin', get('f_nom')),
+    ligne('Ville', get('f_ville')),
+    ligne('Responsable', get('f_contact') + (get('f_fonction') ? ' — ' + get('f_fonction') : '')),
+    ligne('Email', get('f_email')),
+    ligne('Téléphone', get('f_tel') || '—'),
+    '',
+    '── TÉLÉPHONIE ACTUELLE ──────────────────────────────',
+    ligne('Rayon dédié', radio('rayon')),
+    ligne('Superficie rayon', get('f_surface') || '—'),
+    ligne('Collaborateurs', get('f_collab') || '—'),
+    ligne('Opérateurs galerie', checks('op')),
+    '',
+    '── FAISABILITÉ ──────────────────────────────────────',
+    ligne('Espace 5-6 m²', radio('espace')),
+    ligne('Formation équipes', radio('formation')),
+    ligne('Calendrier souhaité', radio('calendrier')),
+    '',
+    '── INTÉRÊT & OFFRE ──────────────────────────────────',
+    ligne('Offre préférée', radio('offre')),
+    ligne('Niveau d\'intérêt', currentScore ? currentScore + '/5 — ' + scoreLabels[currentScore].split(' — ')[1] : '—'),
+    ligne('Freins / Questions', get('f_freins') || '—'),
+    ligne('Souhaite RDV', radio('rdv')),
+    ligne('Créneaux', get('f_creneaux') || '—'),
+    '',
+    '─────────────────────────────────────────────────────',
+    '  Contact : julien@ethalie.fr · +33 6 15 16 78 45',
+    '  Réservation : calendly.com/julien-ethalie',
+  ].join('\n');
+}
+
+// ── EXPORT PRESSE-PAPIER ───────────────────────────
+function exportToClipboard() {
+  const txt = buildSummary();
+  const btn = document.getElementById('btn-export');
+  navigator.clipboard.writeText(txt).then(() => {
+    btn.innerHTML = '<span class="btn-icon">✓</span> Copié !';
+    setTimeout(() => { btn.innerHTML = '<span class="btn-icon">⎘</span> Copier le récapitulatif'; }, 2500);
+  }).catch(() => {
+    const w = window.open('', '_blank');
+    if(w) w.document.write('<pre style="font-family:monospace;font-size:13px;padding:2rem;white-space:pre-wrap">'+txt+'</pre>');
+  });
+}
+
+// ── SOUMISSION ─────────────────────────────────────
+document.getElementById('qform').addEventListener('submit', function(e) {
+  e.preventDefault();
+  if(!validate()) {
+    document.querySelector('.error-msg[style*="block"]')
+      ?.closest('.field')
+      ?.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  const summary = buildSummary();
+  navigator.clipboard.writeText(summary).catch(() => {});
+
+  const nom     = get('f_nom');
+  const contact = get('f_contact');
+  const score   = currentScore + '/5';
+  const offre   = radio('offre');
+
+  const subject = `Pré-qualification E.Leclerc Portugal — ${nom} (intérêt ${score})`;
+  const body    = summary;
+
+  window.location.href = `mailto:julien@ethalie.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  document.getElementById('prog').style.width = '100%';
+  document.getElementById('prog-label').textContent = '100 %';
+
+  const banner = document.getElementById('success');
+  banner.style.display = 'block';
+  banner.scrollIntoView({behavior:'smooth', block:'nearest'});
+});
+</script>
+
+</body>
+</html>
